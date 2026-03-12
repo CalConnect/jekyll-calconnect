@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+// Custom dark mode variant
+@custom-variant dark (&:where(.dark, .dark *));
+
+// Scan HTML files for class usage
+@source "../../_layouts/**/*.html";
+@source "../../_includes/**/*.html";
+@source "../../example/**/*.md";
+
+// Custom theme configuration
+@theme {
+  // Fonts
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  // Brand colors
+  --color-brand-primary: #7c3aed;
+  --color-brand-secondary: #a78bfa;
+  --color-brand-accent: #f59e0b;
+
+  // Custom spacing
+  --spacing-header: 4rem;
+  --spacing-sidebar: 280px;
+}
+
+// Base styles
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen antialiased;
+    @apply bg-white dark:bg-gray-950;
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  // Focus styles
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-purple-500;
+  }
+}
+
+// Component layer for custom styles
+@layer components {
+  // Site header
+  .site-header {
+    @apply fixed top-0 left-0 right-0 z-50;
+    @apply bg-white/95 dark:bg-gray-950/95 backdrop-blur-md;
+    @apply border-b border-gray-200 dark:border-white/10;
+  }
+
+  .site-header__inner {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .site-header__bar {
+    @apply flex items-center justify-between h-16;
+  }
+
+  // Logo
+  .site-logo {
+    @apply flex items-center gap-2;
+    @apply text-lg font-bold text-purple-600 dark:text-purple-400;
+    @apply hover:opacity-80 transition-opacity;
+  }
+
+  .site-logo__image {
+    @apply h-8 w-auto;
+  }
+
+  .site-logo__image--dark {
+    @apply hidden;
+  }
+
+  .dark .site-logo__image--light {
+    @apply hidden;
+  }
+
+  .dark .site-logo__image--dark {
+    @apply block;
+  }
+
+  // Navigation
+  .site-nav__link {
+    @apply px-4 py-2 text-sm font-medium;
+    @apply text-gray-600 dark:text-gray-300;
+    @apply hover:text-gray-900 dark:hover:text-white;
+    @apply rounded-lg hover:bg-gray-100 dark:hover:bg-white/10;
+    @apply transition-colors duration-150;
+  }
+
+  .site-nav__link--active {
+    @apply text-purple-600 dark:text-purple-400;
+    @apply bg-purple-50 dark:bg-purple-900/20;
+  }
+
+  // Theme toggle
+  .theme-toggle {
+    @apply p-2 rounded-lg;
+    @apply text-gray-500 dark:text-gray-400;
+    @apply hover:bg-gray-100 dark:hover:bg-white/10;
+    @apply transition-colors duration-150;
+  }
+
+  .theme-toggle__icon--dark {
+    @apply hidden;
+  }
+
+  .dark .theme-toggle__icon--light {
+    @apply hidden;
+  }
+
+  .dark .theme-toggle__icon--dark {
+    @apply block;
+  }
+
+  // Sidebar
+  .docs-sidebar {
+    @apply hidden lg:block;
+    @apply fixed top-16 left-0 bottom-0 w-[280px];
+    @apply bg-white dark:bg-gray-950;
+    @apply border-r border-gray-200 dark:border-gray-800;
+    @apply overflow-y-auto p-4;
+  }
+
+  .sidebar-nav__link {
+    @apply block px-3 py-2 text-sm font-medium;
+    @apply text-gray-700 dark:text-gray-300;
+    @apply rounded-lg;
+    @apply hover:bg-gray-100 dark:hover:bg-gray-800;
+    @apply transition-colors duration-150;
+  }
+
+  .sidebar-nav__link--active {
+    @apply text-purple-600 dark:text-purple-400;
+    @apply bg-purple-50 dark:bg-purple-900/20;
+  }
+
+  .sidebar-nav__list--nested {
+    @apply ml-4 mt-1 space-y-1 pl-3;
+    @apply border-l border-gray-200 dark:border-gray-700;
+  }
+
+  .sidebar-nav__item--active > .sidebar-nav__list--nested {
+    @apply block;
+  }
+
+  // Docs content
+  .docs-container {
+    @apply min-h-screen pt-16 lg:pl-[280px];
+  }
+
+  .docs-content {
+    @apply max-w-4xl mx-auto;
+    @apply px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  .docs-article__title {
+    @apply text-3xl lg:text-4xl font-bold;
+    @apply text-gray-900 dark:text-white;
+    @apply border-b-2 border-purple-500 pb-4;
+  }
+
+  // Breadcrumb
+  .breadcrumb__link {
+    @apply text-gray-600 dark:text-gray-400;
+    @apply hover:text-purple-600 dark:hover:text-purple-400;
+    @apply transition-colors duration-150;
+  }
+
+  .breadcrumb__item--current {
+    @apply font-medium text-gray-900 dark:text-white;
+  }
+
+  // Footer
+  .site-footer {
+    @apply mt-auto border-t border-gray-200 dark:border-gray-800;
+  }
+
+  .site-footer__sitemap {
+    @apply bg-gray-50 dark:bg-gray-900 py-12;
+  }
+
+  .site-footer__copyright {
+    @apply bg-gray-100 dark:bg-gray-950 py-4;
+  }
+
+  .sitemap-nav__link {
+    @apply text-sm text-gray-600 dark:text-gray-400;
+    @apply hover:text-purple-600 dark:hover:text-purple-400;
+    @apply transition-colors duration-150;
+  }
+
+  .site-footer__link {
+    @apply text-purple-600 dark:text-purple-400 hover:underline;
+  }
+}

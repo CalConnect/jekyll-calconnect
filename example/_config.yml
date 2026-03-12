@@ -1,0 +1,64 @@
+# Example site configuration using jekyll-calconnect theme
+
+title: CalConnect Developer's Guide
+description: Documentation for calendaring and scheduling standards
+author: CalConnect
+
+# Use the theme
+theme: jekyll-calconnect
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: /:path/
+  appendixes:
+    output: true
+    permalink: /Appendix/:path/
+
+# Theme configuration
+calconnect:
+  logo: /assets/images/logo-purple.svg
+  logo_dark: /assets/images/logo-white.svg
+  organization_name: CalConnect
+  dark_mode: true
+  use_vite: false
+  navigation:
+    header_links:
+      - title: "Table of Contents"
+        url: "/Table-of-Contents/"
+      - title: "How to Contribute"
+        url: "/Appendix/How-to-Contribute/"
+
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# AsciiDoc settings (optional - requires jekyll-asciidoc gem)
+asciidoc: {}
+asciidoc_ext: 'adoc,ad,asciidoc'
+asciidoctor:
+  attributes:
+    - source-highlighter=rouge
+    - toc=left
+    - icons=font
+  safe: unsafe
+
+# Sass settings
+sass:
+  style: compressed
+  sass_dir: _sass
+
+# Plugins
+plugins:
+  - jekyll-feed
+  # - jekyll-asciidoc  # Uncomment if using AsciiDoc
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

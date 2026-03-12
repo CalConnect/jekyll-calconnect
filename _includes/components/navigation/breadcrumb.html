@@ -1,0 +1,33 @@
+{% comment %}
+  Breadcrumb navigation component.
+  Parameters:
+    - collection: 'pages' or 'appendixes' (default: 'pages')
+{% endcomment %}
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item">
+      <a href="{{ '/' | relative_url }}" class="breadcrumb__link">Home</a>
+    </li>
+
+    {% if include.collection != 'appendixes' %}
+    <li class="breadcrumb__item">
+      <a href="/Table-of-Contents/" class="breadcrumb__link">Table of Contents</a>
+    </li>
+    {% endif %}
+
+    {% if page.parents %}
+      {% assign page_parents = page.parents | split: ';' %}
+      {% for parent in page_parents %}
+        {% assign parent_details = parent | split: ':' %}
+        <li class="breadcrumb__item">
+          <a href="{{ parent_details[1] }}" class="breadcrumb__link">{{ parent_details[0] }}</a>
+        </li>
+      {% endfor %}
+    {% endif %}
+
+    <li class="breadcrumb__item breadcrumb__item--current" aria-current="page">
+      <span class="breadcrumb__text">{{ page.title }}</span>
+    </li>
+  </ol>
+</nav>

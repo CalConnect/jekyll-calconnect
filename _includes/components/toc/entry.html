@@ -1,0 +1,19 @@
+{% comment %}
+  Table of Contents entry component.
+  Parameters:
+    - pages: Array of pages to render
+{% endcomment %}
+
+{% for entry_page in include.pages %}
+  {% assign content_size = entry_page.content | strip | size %}
+  <li class="toc-entry" id="{{ entry_page.title | replace:' ', '_' | downcase }}">
+    <a href="{{ entry_page.url }}" class="toc-entry__link">{{ entry_page.title }}</a>
+
+    {% assign subpages = site.pages | where: "parent", entry_page.id | sort: "order" %}
+    {% if subpages.size > 0 %}
+      <ol class="toc-entry__list">
+        {% include components/toc/entry.html pages=subpages %}
+      </ol>
+    {% endif %}
+  </li>
+{% endfor %}

@@ -1,0 +1,77 @@
+// Article/Documentation Content Component - Plain CSS
+@import "../variables";
+
+.docs-container {
+  min-height: 100vh;
+  padding-top: $header-height;
+}
+
+@media (min-width: 1024px) {
+  .docs-container { padding-left: $sidebar-width; }
+}
+
+.docs-content {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .docs-content { padding: 2rem 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .docs-content { padding: 2rem; }
+}
+
+// Article styles
+.docs-article__header {
+  margin-bottom: 2rem;
+}
+
+.docs-article__title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: $color-gray-900;
+  border-bottom: 2px solid $color-brand-primary;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .docs-article__title { font-size: 2.25rem; }
+}
+
+.dark .docs-article__title { color: white; }
+
+.docs-article__content {
+  line-height: 1.75;
+  max-width: none;
+}
+
+// Ensure good spacing
+.docs-article__content > * + * {
+  margin-top: 1rem;
+}
+
+// Code blocks
+.docs-article__content pre {
+  margin: 1.5rem 0;
+}
+
+// Tables
+.docs-article__content table {
+  margin: 1.5rem 0;
+}
+
+// Images
+.docs-article__content img {
+  margin: 1.5rem 0;
+  border-radius: $radius-lg;
+}
+
+// Placeholder pages (no content)
+.docs-article--placeholder .docs-article__content {
+  color: $color-gray-600;
+}
+
+.dark .docs-article--placeholder .docs-article__content { color: $color-gray-400; }

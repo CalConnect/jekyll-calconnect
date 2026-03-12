@@ -1,0 +1,37 @@
+---
+layout: base
+---
+<div class="toc-container">
+  <div class="toc-content">
+    <header class="toc-header">
+      <h1 class="toc-header__title">Table of Contents</h1>
+    </header>
+
+    <div class="toc-body">
+      {{ content }}
+    </div>
+
+    <nav class="toc-nav">
+      <ol class="toc-nav__list">
+        {% assign pages = site.pages | where: "parent", "/" | sort: "order" %}
+        {% include components/toc/entry.html pages=pages %}
+      </ol>
+    </nav>
+
+    {% if site.appendixes.size > 0 %}
+    <section class="toc-appendixes">
+      <h2 class="toc-appendixes__title">Appendixes</h2>
+      <ol class="toc-appendixes__list">
+        {% assign appendixes = site.appendixes | sort: "order" %}
+        {% for appendix in appendixes %}
+          {% if appendix.title != 'Appendixes' %}
+          <li class="toc-appendixes__item">
+            <a href="{{ appendix.url }}" class="toc-appendixes__link">{{ appendix.title }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+  </div>
+</div>

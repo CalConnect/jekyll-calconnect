@@ -1,0 +1,19 @@
+# Default theme configuration
+# Sites can override these in their _config.yml under the 'calconnect' key
+
+logo: "/assets/images/logo-purple.svg"
+logo_dark: "/assets/images/logo-white.svg"
+organization_name: "CalConnect"
+dark_mode: true
+use_vite: false
+
+navigation:
+  header_links:
+    - title: "Table of Contents"
+      url: "/Table-of-Contents/"
+    - title: "Appendixes"
+      url: "/Appendix/Appendixes/"
+
+vite:
+  port: 3036
+  host: "localhost"

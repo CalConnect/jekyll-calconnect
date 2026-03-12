@@ -1,0 +1,55 @@
+// Breadcrumb Navigation Component - Plain CSS
+@import "../variables";
+
+.breadcrumb {
+  margin-bottom: 1rem;
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.breadcrumb__item:not(:last-child)::after {
+  content: '/';
+  color: $color-gray-400;
+}
+
+.dark .breadcrumb__item:not(:last-child)::after { color: $color-gray-600; }
+
+.breadcrumb__link {
+  color: $color-gray-600;
+  text-decoration: none;
+  transition: color $transition-fast;
+}
+
+.breadcrumb__link:hover { color: $color-brand-primary; }
+.dark .breadcrumb__link { color: $color-gray-400; }
+.dark .breadcrumb__link:hover { color: $color-brand-secondary; }
+
+.breadcrumb__item--current {
+  font-weight: 500;
+  color: $color-gray-900;
+}
+
+.dark .breadcrumb__item--current { color: white; }
+
+.breadcrumb__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 12.5rem;
+}

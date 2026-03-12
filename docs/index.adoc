@@ -1,0 +1,20 @@
+= jekyll-calconnect Documentation
+:toc: left
+
+This directory contains documentation for the jekyll-calconnect theme gem.
+
+== Documentation Index
+
+link:implementation-status.adoc[Implementation Status]::
+Current status of the theme gem development and migration progress.
+
+link:continuation-prompt.adoc[Continuation Prompt]::
+Context and instructions for continuing development work on the theme.
+
+link:migration-calconnect-org.adoc[Migration Plan: calconnect.org]::
+Detailed plan for migrating calconnect.org to use the theme gem.
+
+== Quick Links
+
+* link:../README.adoc[Theme README] - Installation and usage guide
+* link:../old-docs/[Old Documentation] - Historical documentation

@@ -1,0 +1,189 @@
+# jekyll-calconnect Migration Implementation Status
+
+**Last Updated**: 2026-03-06
+**Status**: In Progress
+
+## Overview
+
+Migration of CalConnect documentation sites to use a shared Jekyll theme gem (`jekyll-calconnect`) that provides consistent branding, layouts, and styling.
+
+## Repositories Involved
+
+| Repository | Purpose | Status |
+|------------|---------|--------|
+| `jekyll-calconnect` | Theme gem (source of truth for shared components) | 🟡 In Development |
+| `calconnect.org` | Main website (source of truth for visual design) | ⏳ Pending Migration |
+| `DEVGUIDE` | Developer documentation site | ⏳ Pending Migration |
+
+---
+
+## Phase 1: Theme Gem Foundation
+
+### 1.1 Core Structure ✅ COMPLETE
+
+- [x] Create gem structure (`lib/`, `_layouts/`, `_includes/`, `_sass/`, `assets/`)
+- [x] Create `jekyll-calconnect.gemspec`
+- [x] Create `lib/jekyll-calconnect.rb` entry point
+- [x] Create `lib/jekyll/calconnect/version.rb`
+
+### 1.2 Layouts ✅ COMPLETE
+
+- [x] `_layouts/base.html` - Base HTML structure with dark mode support
+- [x] `_layouts/default.html` - Documentation page wrapper
+- [x] `_layouts/home.html` - Homepage layout
+- [x] `_layouts/page.html` - Simple content wrapper
+
+### 1.3 Includes ✅ COMPLETE
+
+- [x] `_includes/head/meta.html` - Meta tags, dark mode script, critical CSS
+- [x] `_includes/custom-head.html` - Hook for site-specific head content
+- [x] `_includes/components/header.html` - Site header with navigation
+- [x] `_includes/components/footer.html` - Site footer
+
+### 1.4 Assets ✅ COMPLETE
+
+- [x] Logo files copied from calconnect.org:
+  - `assets/images/logo-purple.svg` (857 bytes - correct)
+  - `assets/images/logo-white.svg` (854 bytes - correct)
+  - `assets/images/logo-full-purple.svg` (3149 bytes)
+  - `assets/images/logo-full-white.svg` (3143 bytes)
+
+### 1.5 CSS/SASS 🟡 IN PROGRESS
+
+- [x] `_sass/calconnect/variables.scss` - Design tokens
+- [x] `_sass/calconnect/glass-effects.scss` - Glass morphism mixins
+- [x] `_sass/calconnect/animations.scss` - Animation keyframes
+- [x] `_sass/calconnect/typography.scss` - Font styles
+- [x] `_sass/calconnect/layout.scss` - Layout utilities
+- [x] `_sass/calconnect/navigation.scss` - Navigation styles
+- [x] `_sass/calconnect/components.scss` - UI components
+- [x] `_sass/calconnect/responsive.scss` - Responsive utilities
+- [x] `assets/css/main.scss` - Entry point
+- [x] Tailwind utility class equivalents (static CSS for `dark:` classes)
+- [ ] **ISSUE**: Hero section styling doesn't match calconnect.org
+
+### 1.6 Known Issues
+
+| Issue | Status | Notes |
+|-------|--------|-------|
+| Logo visibility | ✅ Fixed | CSS dark mode classes corrected |
+| Logo files wrong | ✅ Fixed | Copied from calconnect.org |
+| Hero styling incorrect | 🔴 Open | Need to match calconnect.org hero |
+| CSS specificity conflicts | 🟡 Partial | Multiple `.dark\:` definitions merged |
+
+---
+
+## Phase 2: calconnect.org Migration
+
+**Purpose**: Validate theme correctness by migrating the source of truth site first.
+
+### 2.1 Preparation ⏳ PENDING
+
+- [ ] Create feature branch for migration
+- [ ] Add `jekyll-calconnect` to Gemfile
+- [ ] Update `_config.yml` to use theme
+- [ ] Create `_includes/custom-head.html` for Vite stylesheet tag
+
+### 2.2 Migration ⏳ PENDING
+
+- [ ] Remove duplicated layouts (use theme's)
+- [ ] Remove duplicated includes (use theme's)
+- [ ] Keep site-specific `_sass/` for legacy content styles
+- [ ] Keep `source/` for Vite + Tailwind processing
+
+### 2.3 Verification ⏳ PENDING
+
+- [ ] Visual regression testing (BackstopJS)
+- [ ] Logo displays correctly in light/dark mode
+- [ ] Header navigation works
+- [ ] Footer links work
+- [ ] Dark mode toggle works
+- [ ] Mobile menu works
+- [ ] All pages render correctly
+
+---
+
+## Phase 3: DEVGUIDE Migration
+
+**Purpose**: Migrate developer documentation to use shared theme.
+
+### 3.1 Preparation ⏳ PENDING
+
+- [ ] Create feature branch for migration
+- [ ] Add `jekyll-calconnect` to Gemfile
+- [ ] Add `jekyll-asciidoc` plugin
+- [ ] Update `_config.yml` to use theme
+
+### 3.2 Migration ⏳ PENDING
+
+- [ ] Remove `_sass/materialize/` (old CSS framework)
+- [ ] Remove duplicated layouts
+- [ ] Create `_data/navigation_sidebar.yml` for TOC navigation
+- [ ] Create custom sidebar include if needed
+- [ ] Copy correct logo files (✅ done)
+
+### 3.3 Verification ⏳ PENDING
+
+- [ ] AsciiDoc content renders correctly
+- [ ] Markdown content renders correctly
+- [ ] Sidebar navigation works
+- [ ] Breadcrumbs work
+- [ ] Table of Contents page works
+
+---
+
+## Phase 4: Documentation & Release
+
+### 4.1 Theme Documentation ⏳ PENDING
+
+- [ ] Update `README.adoc` with:
+  - Installation instructions
+  - Configuration options
+  - Layout usage
+  - Customization guide
+- [ ] Create `docs/MIGRATION-CALCONNECT-ORG.md` (✅ done)
+- [ ] Create `docs/MIGRATION-DEVGUIDE.md`
+
+### 4.2 Release ⏳ PENDING
+
+- [ ] Bump version in `lib/jekyll/calconnect/version.rb`
+- [ ] Build gem: `gem build jekyll-calconnect.gemspec`
+- [ ] Push to RubyGems: `gem push jekyll-calconnect-*.gem`
+- [ ] Create GitHub release with notes
+
+---
+
+## Critical Files Reference
+
+### Theme Gem (jekyll-calconnect)
+
+```
+jekyll-calconnect/
+├── lib/jekyll/calconnect/version.rb    # Version: 1.0.0
+├── _layouts/base.html                   # Base HTML
+├── _includes/components/header.html     # Header with logos
+├── _includes/components/footer.html     # Footer
+├── _sass/calconnect/calconnect-theme.scss  # Main CSS
+└── assets/images/logo-*.svg             # Correct logos from calconnect.org
+```
+
+### DEVGUIDE Local Overrides
+
+```
+DEVGUIDE/
+├── assets/images/logo-*.svg  # ✅ Updated with correct logos
+├── _config.yml               # Uses theme
+└── Gemfile                   # Points to local theme gem
+```
+
+---
+
+## Next Actions (Priority Order)
+
+1. **URGENT**: Fix hero section styling to match calconnect.org
+2. Complete CSS cleanup (remove duplicate dark mode definitions)
+3. Start calconnect.org migration to validate theme
+4. Visual regression testing
+5. Migrate DEVGUIDE
+6. Update documentation
+7. Release gem to RubyGems

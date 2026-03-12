@@ -1,0 +1,105 @@
+# Continuation Prompt: jekyll-calconnect Migration
+
+## Context
+
+You are continuing work on the `jekyll-calconnect` Jekyll theme gem migration. The goal is to create a shared theme that can be used by both calconnect.org and DEVGUIDE sites, ensuring consistent branding and styling.
+
+## Current State
+
+### What's Complete
+
+1. **Theme gem structure** - Basic gem with layouts, includes, and CSS
+2. **Logo files** - Correct logos copied from calconnect.org to theme gem
+3. **Dark mode CSS** - Fixed `.dark\:hidden` and `.dark\:block` classes
+4. **DEVGUIDE logos** - Updated local override with correct logos
+
+### What's Broken / Needs Work
+
+1. **Hero styling** - Does not match calconnect.org hero section
+2. **CSS cleanup** - Duplicate dark mode class definitions need cleanup
+3. **calconnect.org migration** - Not started (should be done FIRST to validate theme)
+
+## Key Files
+
+| File | Purpose |
+|------|---------|
+| `/Users/mulgogi/src/calconnect/jekyll-calconnect/` | Theme gem root |
+| `IMPLEMENTATION-STATUS.md` | This status tracker |
+| `docs/MIGRATION-CALCONNECT-ORG.md` | Migration plan for calconnect.org |
+| `_sass/calconnect/calconnect-theme.scss` | Main CSS with Tailwind equivalents |
+| `/Users/mulgogi/src/calconnect/DEVGUIDE/` | Developer guide site using theme |
+| `/Users/mulgogi/src/calconnect/calconnect.org/` | Source of truth for visual design |
+
+## Critical Instructions
+
+### 1. Use calconnect.org as Source of Truth
+
+The calconnect.org website is the **source of truth** for visual design. If jekyll-calconnect looks different, the theme is wrong, not calconnect.org.
+
+```bash
+# To check calconnect.org styling:
+cd /Users/mulgogi/src/calconnect/calconnect.org
+bundle exec jekyll serve
+# Open http://localhost:4000
+```
+
+### 2. Logo Files
+
+Logo files must be copied from calconnect.org, NOT created new:
+
+```bash
+cp /Users/mulgogi/src/calconnect/calconnect.org/assets/images/logo-*.svg \
+   /Users/mulgogi/src/calconnect/jekyll-calconnect/assets/images/
+```
+
+### 3. Dark Mode Implementation
+
+Dark mode uses `html.dark` class on `<html>` element:
+- Light logo: `class="h-8 block dark:hidden"` - visible in light mode
+- Dark logo: `class="h-8 hidden dark:block"` - visible in dark mode
+
+CSS pattern:
+```scss
+.dark\:hidden { display: block; }
+html.dark .dark\:hidden { display: none !important; }
+
+.dark\:block { display: none; }
+html.dark .dark\:block { display: block !important; }
+```
+
+### 4. Migration Order
+
+**IMPORTANT**: calconnect.org must migrate FIRST to validate the theme is correct. Only after calconnect.org successfully uses the theme should DEVGUIDE migrate.
+
+## Next Steps
+
+1. **Fix hero section** - Compare calconnect.org hero with DEVGUIDE hero, align theme
+2. **Clean up CSS** - Remove duplicate dark mode class definitions
+3. **Migrate calconnect.org** - Follow `docs/MIGRATION-CALCONNECT-ORG.md`
+4. **Visual regression testing** - Ensure no visual changes after migration
+5. **Migrate DEVGUIDE** - Only after calconnect.org is validated
+6. **Update documentation** - README.adoc with usage instructions
+7. **Release gem** - Push to RubyGems
+
+## Build Commands
+
+```bash
+# Build DEVGUIDE to test theme
+cd /Users/mulgogi/src/calconnect/DEVGUIDE
+bundle exec jekyll build
+bundle exec jekyll serve  # http://localhost:4000
+
+# Build theme gem
+cd /Users/mulgogi/src/calconnect/jekyll-calconnect
+gem build jekyll-calconnect.gemspec
+```
+
+## Verification Checklist
+
+After any changes, verify:
+
+- [ ] `bundle exec jekyll build` succeeds without errors
+- [ ] Logo appears in header (light mode = purple, dark mode = white)
+- [ ] Dark mode toggle works
+- [ ] Footer displays correctly
+- [ ] No FOUC (flash of unstyled content)

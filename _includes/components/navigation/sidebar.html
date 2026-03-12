@@ -1,0 +1,95 @@
+{% comment %}
+  Sidebar navigation component.
+  Parameters:
+    - collection: 'pages' or 'appendixes' (default: 'pages')
+{% endcomment %}
+
+{% assign collection_name = include.collection | default: 'pages' %}
+
+<div class="docs-sidebar__header">
+  <span class="docs-sidebar__title">
+    {% if collection_name == 'appendixes' %}Appendixes{% else %}Table of Contents{% endif %}
+  </span>
+</div>
+
+<nav class="sidebar-nav" aria-label="Section navigation">
+  <ul class="sidebar-nav__list sidebar-nav__list--root">
+    {% if collection_name == 'appendixes' %}
+      {% assign root_pages = site.appendixes | where: "parent", "/" | sort: "order" %}
+      {% assign all_pages = site.appendixes %}
+    {% else %}
+      {% assign root_pages = site.pages | where: "parent", "/" | sort: "order" %}
+      {% assign all_pages = site.pages %}
+    {% endif %}
+
+    {% for nav_page in root_pages %}
+      {% assign content_size = nav_page.content | strip | size %}
+      {% assign subpages = all_pages | where: "parent", nav_page.id | sort: "order" %}
+      {% assign is_active = false %}
+      {% if page.url contains nav_page.url %}
+        {% assign is_active = true %}
+      {% endif %}
+
+      {% comment %}Check if current page is a child of this nav_page{% endcomment %}
+      {% if page.mainParent == nav_page.title %}
+        {% assign is_active = true %}
+      {% endif %}
+
+      <li class="sidebar-nav__item{% if subpages.size > 0 %} sidebar-nav__item--expandable{% endif %}{% if is_active %} sidebar-nav__item--active{% endif %}">
+        {% if content_size == 0 %}
+          <span class="sidebar-nav__label">{{ nav_page.title }}</span>
+        {% else %}
+          <a href="{{ nav_page.url }}" class="sidebar-nav__link{% if is_active %} sidebar-nav__link--active{% endif %}">
+            {{ nav_page.title }}
+          </a>
+        {% endif %}
+
+        {% if subpages.size > 0 %}
+          <button class="sidebar-nav__toggle" aria-label="Toggle submenu" aria-expanded="{% if is_active %}true{% else %}false{% endif %}">
+            <svg class="sidebar-nav__toggle-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <ul class="sidebar-nav__list sidebar-nav__list--nested{% if is_active %} sidebar-nav__list--expanded{% endif %}">
+            {% for subpage in subpages %}
+              {% assign sub_content_size = subpage.content | strip | size %}
+              {% assign sub_is_active = false %}
+              {% if page.url contains subpage.url %}
+                {% assign sub_is_active = true %}
+              {% endif %}
+
+              <li class="sidebar-nav__item{% if sub_is_active %} sidebar-nav__item--active{% endif %}">
+                {% if sub_content_size == 0 %}
+                  <span class="sidebar-nav__label">{{ subpage.title }}</span>
+                {% else %}
+                  <a href="{{ subpage.url }}" class="sidebar-nav__link{% if sub_is_active %} sidebar-nav__link--active{% endif %}">
+                    {{ subpage.title }}
+                  </a>
+                {% endif %}
+
+                {% comment %}Recursive sub-subpages{% endcomment %}
+                {% assign sub_subpages = all_pages | where: "parent", subpage.id | sort: "order" %}
+                {% if sub_subpages.size > 0 %}
+                  <ul class="sidebar-nav__list sidebar-nav__list--nested sidebar-nav__list--level-3">
+                    {% for sub_subpage in sub_subpages %}
+                      {% assign sub_sub_is_active = false %}
+                      {% if page.url contains sub_subpage.url %}
+                        {% assign sub_sub_is_active = true %}
+                      {% endif %}
+                      <li class="sidebar-nav__item{% if sub_sub_is_active %} sidebar-nav__item--active{% endif %}">
+                        <a href="{{ sub_subpage.url }}" class="sidebar-nav__link{% if sub_sub_is_active %} sidebar-nav__link--active{% endif %}">
+                          {{ sub_subpage.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

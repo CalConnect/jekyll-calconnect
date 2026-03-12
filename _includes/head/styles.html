@@ -1,0 +1,16 @@
+{% if site.calconnect.use_vite %}
+  {# Vite handles CSS via JavaScript #}
+{% else %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% endif %}
+
+{% if site.calconnect.dark_mode %}
+  <script>
+    // Check for saved theme preference or system preference
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  </script>
+{% endif %}

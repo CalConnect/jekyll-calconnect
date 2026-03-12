@@ -1,0 +1,189 @@
+// ==========================================================================
+// Site Header Component
+// Using CSS custom properties from the design system
+// ==========================================================================
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  padding: var(--space-4) 0;
+  background: rgba(10, 10, 18, 0.8);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.site-header.scrolled {
+  background: rgba(10, 10, 18, 0.95);
+  box-shadow: var(--glass-shadow-md);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .site-header__inner { padding: 0 var(--space-6); }
+}
+
+@media (min-width: 1024px) {
+  .site-header__inner { padding: 0 var(--space-8); }
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Logo
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.site-logo:hover { opacity: 0.8; }
+
+.site-logo__image {
+  height: 36px;
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .site-logo__image {
+    height: 44px;
+  }
+}
+
+.site-logo__image--dark { display: none; }
+.dark .site-logo__image--light { display: none; }
+.dark .site-logo__image--dark { display: block; }
+
+// Navigation
+.site-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__item { list-style: none; }
+
+.site-nav__link {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.site-nav__link:hover {
+  color: var(--text-primary);
+  background: var(--glass-bg-hover);
+  text-decoration: none;
+}
+
+.site-nav__link--active,
+.site-nav__link.active {
+  color: var(--accent-400);
+  background: rgba(184, 149, 110, 0.1);
+}
+
+// Header actions
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+// Theme toggle
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-secondary);
+}
+
+.theme-toggle__icon--dark { display: none; }
+.dark .theme-toggle__icon--light { display: none; }
+.dark .theme-toggle__icon--dark { display: block; }
+
+// Mobile menu toggle
+.mobile-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-toggle { display: none; }
+}
+
+.mobile-menu-toggle:hover { background: var(--glass-bg-hover); }
+
+.mobile-menu-toggle__bar {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-toggle__bar:nth-child(1) {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-toggle__bar:nth-child(3) {
+  transform: rotate(-45deg) translateY(-6px);
+}

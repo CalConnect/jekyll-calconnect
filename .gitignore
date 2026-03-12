@@ -1,0 +1,45 @@
+# Dependencies
+/.bundle/
+/vendor/bundle/
+/node_modules/
+
+# Build output
+/_site/
+/example/_site/
+/assets/vite/
+
+# Jekyll cache
+/.jekyll-cache/
+/.jekyll-metadata
+/example/.jekyll-cache/
+
+# Sass cache
+/.sass-cache/
+
+# IDE
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Gem build
+*.gem
+
+# Test coverage
+/coverage/
+
+# Vite
+/dist/

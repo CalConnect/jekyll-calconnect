@@ -1,0 +1,25 @@
+---
+layout: base
+---
+<div class="home-hero">
+  <div class="home-hero__inner">
+    <h1 class="home-hero__title">{{ site.title }}</h1>
+    <div class="home-hero__description">
+      {{ content }}
+    </div>
+  </div>
+</div>
+
+{% if site.calconnect.navigation.header_links %}
+<nav class="home-nav">
+  <div class="home-nav__inner">
+    <ul class="home-nav__list">
+      {% for link in site.calconnect.navigation.header_links %}
+      <li class="home-nav__item">
+        <a href="{{ link.url | relative_url }}" class="home-nav__link">{{ link.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+{% endif %}
